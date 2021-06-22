@@ -109,6 +109,6 @@ _allocates eligibilities to receive respective level batches_
 
 -   Min age is the timeframe spent after the first bet.
 
-```
+7. `setBetFee(percent : Int)`
 
-```
+_sets percentage fee on bet transactions_
