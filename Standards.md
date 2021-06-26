@@ -7,14 +7,15 @@
 ## ERC-20 STANDARDS
 
 1. _`approve()`_
-    ```
-    function approve(address spender, uint256 amount) public virtual override returns (bool)
-    ```
-    _approves to allow desired contract to spend a desired amount of tokens._
 
+   ```
+   function approve(address spender, uint256 amount) public virtual override returns (bool)
+   ```
 
+   _approves to allow desired contract to spend a desired amount of tokens._
 
 2. _`decreaseAllowance()`_
+
    ```
    function decreaseAllowance(address spender, uint256 subtractedValue) public virtual returns (bool)
    ```
@@ -22,178 +23,416 @@
    _decrease the allowance allowed to a contract._
 
 3. _`increaseAllowance()`_
+
    ```
-   function increaseAllowance(address spender, uint256 addedValue) public virtual returns (bool)**
+   function increaseAllowance(address spender, uint256 addedValue) public virtual returns (bool)
    ```
+
    _increase the allowance allowed to a contract._
 
 4. _`mint()`_
+
    ```
-   function mint(address _to,uint256 _amount)external override onlyClient**
+   function mint(address _to,uint256 _amount)external override onlyClient
    ```
+
    _mint new tokens of desire amount to desired address._
+
    > Client only can access this function.
+
 5. _`renounceownership()`_
+
    ```
    function renounceOwnership() public virtual onlyOwner
    ```
+
    _Ownership is assigned to address(0)_
+
    > Owner only can access this function.
 
 6. _`setClient()`_
+
    ```
    function setClient(IClient _client)public onlyOwner
    ```
+
    _change Client contract address to desired address._
 
    > Owner only can access this function.
+
 7. _`transfer()`_
+
    ```
    function transfer(address recipient, uint256 amount) external returns (bool)
    ```
+
    _transfer your desired amount of tokens to the desired address._
 
 8. _`transferFrom()`_
+
    ```
    function transferFrom(
         address sender,
         address recipient,
-        uint256 amount) 
+        uint256 amount)
         public virtual override returns (bool)
    ```
+
    _transfer function to transfer tokens from `from` to `to`.
+
    > allowance should be checked before using this function.
+
 9. _`transferOwnership()`_
+
    ```
    function transferOwnership(address newOwner) public virtual onlyOwner
    ```
+
    _transfer Ownership to `newOwner`_
-   >Can be called only by Owner 
+
+   > Can be called only by Owner
 
 10. _`_beforBet()`_
-   ```
-   function _beforeBet(address _from,uint256 _amount) external view override returns(bool result)
-   ```
-   _validate before placing Bet_
-11. _`allowance()`_
+  
     ```
-    function allowance(address owner, address spender) public view virtual override returns (uint256) 
+    function _beforeBet(address _from,uint256 _amount) external view override returns(bool result)
     ```
-   _allowance returns the allowed amount to a specified spender_
-12. _`balanceOf()`_
-    ```
-    function balanceOf(address account) public view virtual override returns (uint256)
-    ```
-    _returns the balance of a specified address_
-13. _`Client()`_
-    _returns current Client contract address_
-14. _`decimals()`
-    _returns decimals of ERC20_
-15. _`name()`
-    _returns name of the ERC20_
-16. _`owner()`
-    _returns owner of the ERC20_
-17. _`symbol()`
-    _returns symbol of the ERC20_
-18. _`totalSupply()`
-    _returns totalSupply()_
+    
+    _validate before placing Bet_
+
+11.  _`allowance()`_
+
+     ```
+     function allowance(address owner, address spender) public view virtual override returns (uint256)
+     ```
+
+     _allowance returns the allowed amount to a specified spender_
+
+12.  _`balanceOf()`_
+
+     ```
+     function balanceOf(address account) public view virtual override returns (uint256)
+     ```
+
+     _returns the balance of a specified
+
+13.  _`Client()`_
+
+     _returns current Client contract address_
+
+14.  _`decimals()`_
+
+     _returns decimals of ERC20_
+
+15.  _`name()`_
+
+     _returns name of the ERC20_
+
+16.  _`owner()`_
+
+     _returns owner of the ERC20_
+
+17.  _`symbol()`_
+
+     _returns symbol of the ERC20_
+
+18.  _`totalSupply()`_
+
+     _returns totalSupply()_
 
 ## CLI-01 STANDARDS
 
-1.  `initiateRound()`
+1. _`addRewards()`_
 
-_starts the round, with new block timer_
+   ```
+   function addRewards(uint256 _userId,uint256 _amounts) external override onlyController
+   ```
 
-1.  `betOnOne()`
+   _add specified amount of Reward to the specified userId._
 
-_places bet on option one_
+   >Controller only can access this function
 
-2.  `betOnTwo()`
 
-_places bet on option two_
+3. _`approveUser()`_
 
-3.  `betOnThree()`
+   ```
+   function approveUser(uint32 _userId)external override onlyController
+   ```
 
-_places bet on option three_
+   _approve user allows the controller to allow the desired user id to place bet and receive daily rewards_
 
-4.  `retrieveDailyRewards() `
+   >Controller only can access this function
 
-_retrieves the reward information set with allocateDailyRewards() method_
+3. _`bet()`_
 
-> **OUTPUT SAMPLE**
+   ```
+   function bet(uint256 _choice,uint256 _amount)public returns(uint32 _userID,uint256 amount,string memory result)
+   ```
 
-```
+   _allows the users to bet on current round._
+   
 
-[
-{
-day : 1,
-amount : 500
-},
-{
-day : 2,
-amount : 400
-}
-]
+   _If the user is new , an userId is assigned to the address and the userId is used to reterieve information about the User_
 
-```
 
-4.  `receiveDailyReward( day : Int, address : address )`
+4. _`betManager()`_
+   
+   ```
+   function betManager(uint32 _userId,uint256 _choice,uint256 _betAmount)public Approved Free returns(uint256)
+   ```
 
-_distributes allocated amount, received as response invoking retrieveDailyRewards() _
+   _betManager can be directly called without authorization & level checking which consumes much gas._
 
-> **VALIDATIONS**
 
--   The method privately calls, validateDailyRewardsElibility(), and distributes reward only if eligibility is true.
+   _Drawback of using this function is the level wont upgraded.To upgrade bet from the normal bet function_
 
-5.  `validateDailyRewardsEligibility(day : Int, address : address)`
+5. _`collectRewards()`_
+   
+   ```
+   function collectRewards()public Approved
+   ```
 
-_validates if, eligible for the respective daily reward_
+   _allows to withdraw pending rewards under their userId_
 
-> **OUTPUT SAMPLE**
+   >only Approved are allowed to use this function.
 
-```
-true || false
-```
+6. _`createRound()`_
+   
+   ```
+   function createRound() external override onlyController returns(uint256)
+   ```
 
-6.  `validateUnlockLevelEligibility(currentLevel : Int, address : address)`
+   _only controller could create the round_
 
-_validates if, eligible for the next level to be unlocked_
+   >only Controller is allowed to use this function
 
-**OUTPUT SAMPLE**
+7. _`renounceOwnership`_
 
-```
-true || false
-```
+   ```
+   function renounceOwnership() public virtual onlyOwner
+   ```
 
-6.  `unlockLevel([{currentLevel : Int, address : address })`
+   _renounce this contract ownership to address(0)
 
-_unlocks the next level and awards respective badges_
+   >only Owner is allowed to use this function
+
+8. _`setBSCV`_
+   
+   ```
+   function setBSCV(IBSCV _token)public onlyOwner
+   ```
+
+   _Change the BSCV token to desired ERC20_
+
+   >only Owner is allowed to use this function
+
+9. _`setController`_
+   
+   ```
+   function setController(IController _controller) public onlyOwner
+   ```
+
+   _Change controller to new controller contract_
+
+   >only Owner is allowed to use this function
+
+10. _`setRestime()`_
+   
+    ```
+    function setRestTime(uint256 _rest)public onlyOwner
+    ```
+
+    _change the rest time given each time after a bet_
+
+    >only owner is allowed to use this function
+
+11. _`setWinningChoice()`_
+    
+    ```
+    function setWinningChoice(uint256 _choice) external override onlyController
+    ```
+
+    _set the current Round winning choice._
+
+    >only controller is allowed to access this function
+
+12. _`transferOwnership()`_
+    
+     ```
+     function transferOwnership(address newOwner) public virtual onlyOwner
+     ```
+   
+     _transfer ownership to desired address_
+
+     >only owner is allowed to access this function
+
+13. _`unapprovedUser()`_
+    
+     ```
+     function unapproveUser(uint32 _userId)external override onlyController
+     ```
+
+     _unapprove an existing user where the exisiting user cant place bet,receive daily rewards_
+
+     >only owner is allowed to access this function
+
+14. _`BSCV()`_
+
+     _returns ERC20 address_
+
+15. _`Controller`_
+   
+    _returns Controller address_
+
+16. _`Countdown()`_
+    
+    _returns countdown blocks between each round_
+
+17. _`currentInfo()`_
+
+    ```
+    function currentInfo() external view override returns(
+      address[]memory,      // addresses bet on choice 1
+      uint256[]memory,      // amounts bet on choice 1 by the addresses on 1st array 
+      address[]memory,      // addresses bet on choice 2
+      uint256[]memory,      // amounts bet on choice 2 by the addresses on 3rd array
+      address[]memory,      // addresses bet on choice 3
+      uint256[]memory,      // amounts bet on choice 3 by the addresses on 5th array
+      uint256)              // totalPrize
+    ```
+   
+    _returns current round betting information_
+
+18. _`getPendingRewards()`_
+    
+    ```
+    function getPendingRewards(address _user)public view Approved returns(uint256)
+    ```
+    _returns pending rewards of a user address
+
+    >only approved users can access this function.
+
+19. _`getRoundInfo()`_
+
+    ```
+    function getRoundInfo(uint256 _roundId)public view returns( uint256 roundId,
+        uint256 start,                             //start block of the round
+        uint256 end,                               //end block of the round
+        address[] memory bettingAddressesOnOne,    //choice 1 addresses
+        uint256[] memory bettingAmountsOnOne,      //amounts of choice 1 address
+        address[] memory bettingAddressesOnTwo,    //choice 2 addresses
+        uint256[] memory bettingAmountsOnTwo,      //amounts of choice 2 address
+        address[] memory bettingAddressesOnThree,  //choice 3 addresses
+        uint256[] memory bettingAmountsOnThree,    //amounts of choice 3 address
+        uint256 winningChoice,                     //winner of the round
+        uint256 totalPrize)                        //totalPrize of the round
+    ```
+
+    _returns information of a desired round_  
+
+20. _`getUserID()`_
+    
+    ```
+    function getUserId(address _address)external view override returns(uint32)
+    ```
+
+    _returns userId of a desired address
+
+21. _`getUserinfo()`_
+
+    ```
+    function getUserInfo(uint32 _userId)external override view returns(uint32 UserID,
+       uint32 Level,                             //level of a user
+       uint256 PendingRewards,                   //pendingRewards
+       uint256 CollectedRewards,                 //collected rewards
+       uint256 LockTill,                         //rest time till the mentioned block
+       uint256 BetCounts,                        //total betcounts from this userid
+       bool Approve)                             //true : approved user // false: unapproved user
+    ```
+
+    _returns the user inforamtion by userId_
+
+22. _`owner()`_
+    
+    _returns the owner address.
+
+23. _`restTime()`_
+
+    _returns the rest time used after a bet to lock the user for some blocks._
+
+24. _`Tax()`_
+    
+    _returns the tax charged in each bet._
+
+25. _`totalUsers()`_
+
+    _returns the length of the userId array which represents the totalusers_
+
+26. _`setTax()`_
+   
+    ```
+    function setTax(uint256 _number)public onlyOwner
+    ```
+
+    _changes the tax percentage_
 
 ## CON-01 STANDARDS
 
-1.  `initiateRound()`
+1. _`changeUserStatus()`_
 
-_starts the round, with new block timer_
+   ```
+   function changeUserStatus(address _user,bool _approved)public onlyGuard
+   ```
+   _change the user allowance in the contract_
 
-2.  `declareOneAsWon()`
+   _if true : approvedUser_
+   _if false: unapprovedUser_
 
-_declares option one as won, and distributes the winning funds_
+   >Used only by Guard 
 
-3.  `declareTwoAsWon()`
+2. _`createRound()`_
+   ```
+   function createRound()public onlyOperator returns(uint256 roundId)
+   ```
+   _calls the createRound function in the client contract_
 
-_declares option two as won, and distributes the winning funds_
+   _Operator only can access the function._
 
-4.  `declareTwoAsWon()`
+   _`Operator` is a external address that makes calls based on blocks._
 
-_declares option three as won, and distributes the winning funds_
+   >only operator can use this function
+ 
+3.  _`distributeDailyRewards()`_
+
+    ```
+    function distributeDailyReward()external onlyOperator
+    ```
+    _disturbutes dailyrewards to all the approved users_
+
+   >only operator can use this function.
+
+4.  _`editLevel()`_
+    ```
+    function editLevel(uint256 _level,uint256 _condition)public onlyGuard returns(string memory message)
+    ```
+
+    _edits level requirements for desired level_
+    
+    >only guard can access this function.
+
+5.  _`finishRound()`_
+
+    ```
+    function finishRound(uint256 _choice) 
+    ```
 
 5.  `allocateDailyRewardsAndEligibility([{day : Int, level : Int, reward : Int, minBets : Int, minSpend : Int, minAge : Int ]},...)`
 
-_allocates reward amounts and eligibilities to receive respective daily rewards_
+   _allocates reward amounts and eligibilities to receive respective daily rewards_
 
 > **NOTE**
 
--   Min age is the timeframe spent after the first bet.
+- Min age is the timeframe spent after the first bet.
 
 6. `allocateLevelsAndEligibility([{level : Int, title : String, minBets : Int, minSpend : Int, minAge : Int ]})`
 
@@ -201,7 +440,7 @@ _allocates eligibilities to receive respective level batches_
 
 > **NOTE**
 
--   Min age is the timeframe spent after the first bet.
+- Min age is the timeframe spent after the first bet.
 
 7. `setBetFee(percent : Int)`
 
