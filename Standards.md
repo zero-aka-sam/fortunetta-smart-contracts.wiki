@@ -426,22 +426,112 @@
     function finishRound(uint256 _choice) 
     ```
 
-5.  `allocateDailyRewardsAndEligibility([{day : Int, level : Int, reward : Int, minBets : Int, minSpend : Int, minAge : Int ]},...)`
+6.  _`renounceOwnership()`_
+    
+    ```
+    function renounceGuardship() public virtual onlyGuard
+    ```
+    _allocates the guardship to address(0)_
+   
+    >OnlyGuard can use this function
 
-   _allocates reward amounts and eligibilities to receive respective daily rewards_
+7. _`setBSCV()`_
+   
+   ```
+   function setBSCV(IBSCV _token)public onlyGuard
+   ```
+   _change BSCV to desired contract_
+   
+   >Only guard can use this function
 
-> **NOTE**
+8. _'setClient()`
 
-- Min age is the timeframe spent after the first bet.
+   ```
+   function setClient(IClient _client)public onlyOperator
+   ```
 
-6. `allocateLevelsAndEligibility([{level : Int, title : String, minBets : Int, minSpend : Int, minAge : Int ]})`
+   _change Client contract to desired contract
 
-_allocates eligibilities to receive respective level batches_
+   >Only operator can use this funtion.
 
-> **NOTE**
+9. _`setCountdown()`_
+  
+   ```
+   function setCountDown(uint32 _countDown)public onlyGuard
+   ```
 
-- Min age is the timeframe spent after the first bet.
+   _change countdown blocks between the rounds_
 
-7. `setBetFee(percent : Int)`
+   >Only guard can use this function.
 
-_sets percentage fee on bet transactions_
+10. _`setOperator()`_
+
+    ```
+    function setOperator(address _operator)public onlyGuard
+    ```
+
+    _change operator to desired operator_
+   
+    >Only operator can use this function.
+
+11. _`transferGuardship()`_
+
+    ```
+    function transferGuardship(address newGuard) public virtual onlyGuard 
+    ``` 
+    _transfers guardship to new Guard_
+
+    >Only guard can access the function.
+
+12. _`withdrawRevenue()`_
+
+    ```
+    function withdrawRevenue(address _withdraw)public onlyGuard
+    ```
+   
+    _withdraws all BSCV token under the controller_
+
+    >onlyGuard can access this function.
+
+13. _`dailyRewardInterval()`_
+   
+    _returns the blocks between each daily reward session_
+
+14. _`distributeDailyRewards()`_
+  
+    ```
+    function distributeDailyReward()external onlyOperator
+    ``` 
+
+    _distributes daily rewards to the approved user_
+
+    >Only operator can used this function.
+
+15. _`getCurrentRoundId()`_
+
+    ```
+    function getCurrentRoundId()external view override returns(uint256)
+    ```
+
+    _returns the current round id_
+
+16. _`guard()`_
+    
+    _returns the current guard address_
+
+17. _`levelrequirements`_
+
+    ```
+    function levelRequirements(uint256 _level,uint256 _betCounts)external view override returns(bool _result)
+    ```
+   
+    _returns bool for level Upgradation_
+
+18. _`nextDailyRewardAt()`_ 
+
+    _returns the nextDailyreward block_
+
+19. _`Round()`_
+ 
+    _returns current roundID_
+
